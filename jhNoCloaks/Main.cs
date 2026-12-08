@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using Kingmaker.Items.Slots;
 using Kingmaker.ResourceLinks;
 using Kingmaker.View.Equipment;
 using Kingmaker.Visual.CharacterSystem;
@@ -25,7 +26,7 @@ namespace jhNoCloaks
         [HarmonyPatch(typeof(Character))]
         internal static class Character_Patch
         {
-            [HarmonyPatch(nameof(Character.AddEquipmentEntity), [typeof(EquipmentEntity), typeof(bool)])]
+            [HarmonyPatch(nameof(Character.AddEquipmentEntity), [typeof(EquipmentEntity), typeof(bool), typeof(bool), typeof(ItemSlot)])]
             [HarmonyPrefix]
             private static bool AddEquipmentEntity(Character __instance, EquipmentEntity ee)
             {
